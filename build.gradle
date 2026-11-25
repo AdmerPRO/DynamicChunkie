@@ -20,7 +20,7 @@ configurations.configureEach {
             details.useTarget('at.yawk.lz4:lz4-java:' + securityVersions.getProperty('lz4'))
             return
         }
-        String patched = null
+        String patched = securityVersions.getProperty("$group/$module/${details.requested.version}")
         if (group == 'at.yawk.lz4' && module == 'lz4-java') patched = securityVersions.getProperty('lz4')
         if (group == 'com.google.guava' && module == 'guava') patched = securityVersions.getProperty('guava')
         if (group == 'io.netty' && module.startsWith('netty-') && !module.startsWith('netty-tcnative'))

@@ -31,7 +31,7 @@ public final class RenderCacheGameTest implements FabricClientGameTest {
             }, 1200);
             var original = context.computeOnClient(client -> area(client));
             var section = context.computeOnClient(client -> section(original, position));
-            var mesh = context.computeOnClient(client -> section.getSectionMesh());
+            var mesh = context.computeOnClient(client -> section.getSectionMesh()); // NOPMD - borrowed from the running client.
             int simulation = context.computeOnClient(client -> client.options.simulationDistance().get());
             long reused = context.computeOnClient(client -> RenderCache.preservedChanges());
 

@@ -103,6 +103,12 @@ fabricApi {
     }
 }
 
+loom.runs.clientGameTest {
+    ['lz4', 'guava', 'netty', 'log4j'].each { key ->
+        vmArg "-Ddynamicchunkie.security.${key}=${securityVersions.getProperty(key)}"
+    }
+}
+
 configurations.gametestCompileOnly.extendsFrom(configurations.compileOnly)
 tasks.withType(Jar).configureEach {
     from('LICENSE') { rename { 'LICENSE_dynamicchunkie' } }

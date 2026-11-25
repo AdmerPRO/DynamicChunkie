@@ -19,6 +19,8 @@ public final class RenderCache {
         sodiumCompatible = dev.dynamicchunkie.mixin.CompatibilityMixinPlugin.supportedSodium();
         if (sodium && !sodiumCompatible) DynamicChunkie.LOG.warn("Unsupported Sodium version: automatic RD changes are suspended to avoid renderer reload flashes");
     }
+    public static boolean sodiumSupported(){return sodiumCompatible;}
+    public static boolean sodiumPresent(){return sodium;}
     public static boolean enabled() { return config != null && !sodium && config.enabled && config.preserveRenderCache; }
     public static boolean sodiumEnabled() {
         return config != null && sodiumCompatible && config.enabled && config.preserveRenderCache;
@@ -38,7 +40,7 @@ public final class RenderCache {
     public static int allocationRadius(int actual) {
         if (!enabled()) return actual;
         int height=24;
-        var level=net.minecraft.client.Minecraft.getInstance().level;
+        var level=net.minecraft.client.Minecraft.getInstance().level; // NOPMD - borrowed from the running client.
         if (level!=null) height=level.getSectionsCount();
         return config.enableMemoryManagement ?
                 dev.dynamicchunkie.adaptive.MemoryBudget.reservationRadius(actual,config.maxRenderDistance,height,config.cacheMemoryLimitMb) :

@@ -19,7 +19,7 @@ def load_versions(path):
         if line and not line.startswith('#'):
             key, value = line.split('=', 1)
             versions[key.strip()] = value.strip()
-    for key in ('lz4', 'guava', 'netty', 'log4j'):
+    for key in set(versions) | {'lz4', 'guava', 'netty', 'log4j'}:
         if not re.fullmatch(r'[0-9][A-Za-z0-9_.-]*', versions.get(key, '')):
             raise ValueError('Invalid or missing patch version: ' + key)
     return versions
@@ -63,8 +63,11 @@ def patch_document(document, versions, resolve=artifact_metadata):
         group, artifact, old_version = coordinate[:3]
         key = family(group, artifact)
         if key is None:
-            continue
-        found.add(key)
+            key = f"{group}/{artifact}/{old_version}"
+            if key not in versions:
+                continue
+        else:
+            found.add(key)
         for segment in (artifact, *coordinate[3:]):
             if not re.fullmatch(r'[A-Za-z0-9_]+(?:[.-][A-Za-z0-9_]+)*', segment):
                 raise ValueError('Unsafe Maven artifact or classifier: ' + segment)

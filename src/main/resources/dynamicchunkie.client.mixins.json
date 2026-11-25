@@ -19,7 +19,25 @@
     "loading.LoadingGameplayMixin",
     "loading.LoadingKeyboardMixin",
     "loading.LoadingMouseMixin",
-    "loading.ReceivingLoadingScreenMixin"
+    "loading.ReceivingLoadingScreenMixin",
+    "VisualEntityChangeMixin",
+    "ParticleBudgetMixin",
+    "CloudQualityMixin",
+    "BlockEntityDistanceMixin",
+    "SectionPassMixin",
+    "SectionLookupAccess",
+    "SectionListAccess",
+    "HotSoftUpdateMixin",
+    "TerrainDrawMixin",
+    "sodium.SodiumTerrainDrawMixin",
+    "sodium.SodiumSectionCandidatesAccess",
+    "sodium.SodiumHotSoftUpdateMixin",
+    "EntityNameMixin",
+    "EntityDetailMixin",
+    "VanillaMeshReadyMixin",
+    "sodium.SodiumMeshAllocations",
+    "sodium.SodiumMeshReadyMixin",
+    "sodium.SodiumRegionMaintenance"
   ],
   "injectors": {
     "defaultRequire": 1

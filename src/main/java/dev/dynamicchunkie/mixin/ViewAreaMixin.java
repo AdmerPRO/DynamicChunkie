@@ -3,7 +3,6 @@ package dev.dynamicchunkie.mixin;
 import dev.dynamicchunkie.CachedViewArea;
 import dev.dynamicchunkie.RenderCache;
 import net.minecraft.client.renderer.ViewArea;
-import net.minecraft.client.renderer.SectionOcclusionGraph;
 import net.minecraft.client.renderer.chunk.SectionRenderDispatcher;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;

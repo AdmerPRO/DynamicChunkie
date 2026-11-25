@@ -4,7 +4,7 @@ A client-only Fabric mod that adjusts Minecraft's Render Distance using nearby g
 MVP for **Minecraft 26.2**, Java 25, Fabric Loader 0.20.1 or newer, and Fabric API
 0.161.0+26.2. It uses focused client mixins to retain existing render-section storage, with optional
 integration for Sodium 0.9.2+mc26.2.
-It has no reflection, replacement renderer, terrain Section Culling or server component. Entity occlusion is described below. Simulation Distance is never read or modified.
+The optional terrain filter and entity occlusion checks run on the client using the existing renderer. Simulation Distance stays under Minecraft’s control.
 
 ## Install and build
 

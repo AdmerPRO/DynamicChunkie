@@ -16,6 +16,8 @@ public final class CompatibilityMixinPlugin implements IMixinConfigPlugin {
     @Override public boolean shouldApplyMixin(String target, String mixin) {
         if (!mixin.contains(".sodium.") && (mixin.endsWith("LevelRendererMixin") || mixin.endsWith("ViewAreaMixin"))
                 && FabricLoader.getInstance().isModLoaded("sodium")) return false;
+        if ((mixin.endsWith(".HotSoftUpdateMixin") || mixin.endsWith(".TerrainDrawMixin")) &&
+                FabricLoader.getInstance().isModLoaded("sodium")) return false;
         return !mixin.contains(".sodium.") || supportedSodium();
     }
     @Override public void onLoad(String pkg) {}

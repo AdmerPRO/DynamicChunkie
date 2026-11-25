@@ -13,13 +13,13 @@ Do not install the sources JAR.
 Optional Sodium: **mc1.21.10-0.7.3-fabric**. Optional Mod Menu: **16.0.1**.
 Neither is bundled. No Cloth Config dependency.
 Development client: ./gradlew runClient, or add -PwithSodium.
-Publisher labels the 1.21.5 Sodium build as beta.
+
 
 ## Settings
 
-Open Mods → DynamicChunkie → Configure in Mod Menu. Five pages cover general options,
+Open Mods → DynamicChunkie → Configure in Mod Menu. Pages cover general options,
 cave/terrain profiles, timing and entity culling. Save validates and applies edits;
-Cancel discards them; Defaults resets the draft until saved. Polish/English labels.
+Cancel discards them; Defaults resets the draft until saved.
 
 Without Mod Menu, edit config/dynamicchunkie.json offline.
 [Example configuration](config/dynamicchunkie.example.json).
@@ -91,3 +91,32 @@ compatibility is provided.
 Copyright (C) 2026 AdmerPRO. See [LICENSE](LICENSE).
 
 See [adaptive controls and transparent loading](docs/adaptive-controls.md).
+
+
+## Adaptive visuals and diagnostics
+
+Mod Menu contains pages for entity distances, grouped per-type limits, particles,
+clouds, terrain sections and the work budget. The client samples loaded geometry and
+uses directional sky openings and movement to distinguish tunnels, chambers and
+summits. A shared deadline spreads ray tests across ticks. CPU timing and frame-time
+percentiles regulate growth after sustained pressure.
+
+The optional terrain filter tests section bounds against confirmed solid sections.
+Hot sections contribute a one-section halo on every side, including diagonals.
+Already-built cold sections can defer nonurgent mesh work. Visible and urgent
+changes take priority. Sodium integration uses the version pinned above. Cold opaque
+geometry retirement is opt-in and uses the renderer's allocation lifecycle.
+
+Enable the profiler overlay to view frame-time history. Enable diagnostics and run
+`/dynamicchunkie diagnostics export` to save a sampled snapshot under the game's
+`tmp/dynamicchunkie/` directory.
+
+
+## Reproducible benchmarks
+
+Run `./gradlew runClientGameTest -Pbenchmark` for the hot/soft comparison.
+Use `-Pbenchmark=workloads` for entity farms and particles or `-Pbenchmark=travel`
+for travel scenes. Add `-PwithSodium` to exercise the pinned Sodium renderer.
+Results appear under `build/benchmarks/`. Run GPU benchmarks one client at a time.
+
+Run `./gradlew dependencyInventory secureLauncherMetadata` to generate the resolved dependency list and patched base launcher metadata in `tmp/`. The installed launcher manages its own libraries.

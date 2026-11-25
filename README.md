@@ -84,8 +84,7 @@ restoration. Confirm Simulation Distance is unchanged. Test other model/renderer
 Local samples cannot measure entire horizons or all small apertures. Entity occlusion
 is approximate; disable it for inaccurate modded bounds. Retained geometry costs memory.
 New terrain/downloads/mesh builds may stutter. Genuine renderer reloads clear the cache.
-No custom renderer, terrain Section Culling, live external-file reload or universal shader
-compatibility is provided.
+The terrain filter uses the existing renderer. Apply configuration changes through Mod Menu or restart the client after editing the file. Shader compatibility depends on the renderer.
 
 Copyright (C) 2026 AdmerPRO. See [LICENSE](LICENSE).
 

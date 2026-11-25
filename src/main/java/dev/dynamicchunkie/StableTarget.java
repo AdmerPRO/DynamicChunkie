@@ -5,7 +5,8 @@ final class StableTarget {
     private int accepted, pending = -1;
     private long pendingSince;
 
-    int update(int candidate, long now, DynamicChunkieConfig config) {
+    @SuppressWarnings("PMD.UnusedAssignment") // pending is consumed across successive update calls.
+    int update(int candidate, long now, RuntimeSettings config) {
         candidate = config.bound(candidate);
         if (accepted < config.minRenderDistance || accepted > config.maxRenderDistance) {
             accepted = candidate;
@@ -22,6 +23,12 @@ final class StableTarget {
                 pending = -1;
             }
         }
+        return accepted;
+    }
+    int restrict(int candidate,RuntimeSettings config) {
+        int bounded=config.bound(candidate);
+        accepted=accepted<config.minRenderDistance?bounded:Math.min(accepted,bounded);
+        pending=-1;
         return accepted;
     }
     void reset() { accepted = 0; pending = -1; }

@@ -5,3 +5,4 @@ run/
 *.iml
 
 /tmp/
+__pycache__/

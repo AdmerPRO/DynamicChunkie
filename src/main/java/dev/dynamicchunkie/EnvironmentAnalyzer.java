@@ -6,7 +6,7 @@ public final class EnvironmentAnalyzer {
     private static final double[] SCORE_KNOTS={.11,.15,.285,.65,.82,1};
     private final RaycastAnalyzer rays = new RaycastAnalyzer();
     public EnvironmentScore analyze(Minecraft client, DynamicChunkieConfig draft) {
-        return evaluate(client, draft, rays.sample(client.level,client.player,0,Long.MAX_VALUE),Long.MAX_VALUE);
+        return evaluate(client, RuntimeSettings.capture(draft), rays.sample(client.level,client.player,0,Long.MAX_VALUE),Long.MAX_VALUE);
     }
 
     public RaycastAnalyzer.Sample sample(Minecraft client, long revision, long deadline) {
@@ -16,7 +16,7 @@ public final class EnvironmentAnalyzer {
         return rays.refreshOpening(client.level,client.player,previous,deadline);
     }
     public void reset() { rays.reset(); }
-    public EnvironmentScore evaluate(Minecraft client, DynamicChunkieConfig c, RaycastAnalyzer.Sample r,long deadline) {
+    public EnvironmentScore evaluate(Minecraft client, RuntimeSettings c, RaycastAnalyzer.Sample r,long deadline) {
         var p = client.player;
         boolean sky = c.enableSkyDetection && client.level.canSeeSky(p.blockPosition());
         double altitude = p.getY();
@@ -55,7 +55,7 @@ public final class EnvironmentAnalyzer {
                 Math.max(0, (horizontal - .55) / .45) : 0;
         return Math.max(0, Math.min(1, base + bonus));
     }
-    static int target(EnvironmentScore environment, double smoothed, DynamicChunkieConfig c) {
+    static int target(EnvironmentScore environment, double smoothed, RuntimeSettings c) {
         double cap = c.surfaceDistance;
         if (c.enableSkyDetection && !environment.sky()) cap = c.undergroundOpenDistance;
         else if (c.enableAltitudeFactor && environment.horizontal() > .55) {
@@ -66,7 +66,7 @@ public final class EnvironmentAnalyzer {
         }
         return c.bound((int)Math.round(Math.min(cap, target(smoothed, c))));
     }
-    static double target(double score, DynamicChunkieConfig c) {
+    static double target(double score, RuntimeSettings c) {
         // The enclosed Y=180 passage fixture scores 0.105 with its long axis visible.
         if (score<=SCORE_KNOTS[0]) return c.tunnelDistance;
         for (int i = 1; i < SCORE_KNOTS.length; i++)
@@ -76,7 +76,7 @@ public final class EnvironmentAnalyzer {
             }
         return c.highAltitudeDistance;
     }
-    private static int profileValue(int index,DynamicChunkieConfig c) {
+    private static int profileValue(int index,RuntimeSettings c) {
         return switch(index) {
             case 0 -> c.tunnelDistance;
             case 1 -> c.smallCaveDistance;

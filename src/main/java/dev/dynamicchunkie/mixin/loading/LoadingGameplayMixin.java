@@ -22,7 +22,7 @@ abstract class LoadingGameplayMixin {
     private void dynamicchunkie$inputEnd(CallbackInfo ci) {LoadingPresentation.endInput();}
     @Inject(method="tick",at=@At("RETURN"))
     private void dynamicchunkie$unblockedGameplay(CallbackInfo ci) {
-        Minecraft client=(Minecraft)(Object)this;
+        Minecraft client=(Minecraft)(Object)this; // NOPMD - borrowed from the running client.
         if (!dynamicchunkie$handledKeys && LoadingPresentation.readyForInput() &&
                 client.gui.screen()==null && client.gui.overlay() instanceof LoadingOverlay) {
             dynamicchunkie$handleKeys();

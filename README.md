@@ -323,3 +323,32 @@ exemptions. Long-session visual correctness with other entity/model mods remains
 See [PORTS.md](PORTS.md) for all maintained Minecraft target branches.
 
 See [adaptive controls and transparent loading](docs/adaptive-controls.md).
+
+
+## Adaptive visuals and diagnostics
+
+Mod Menu contains pages for entity distances, grouped per-type limits, particles,
+clouds, terrain sections and the work budget. The client samples loaded geometry and
+uses directional sky openings and movement to distinguish tunnels, chambers and
+summits. A shared deadline spreads ray tests across ticks. CPU timing and frame-time
+percentiles regulate growth after sustained pressure.
+
+The optional terrain filter tests section bounds against confirmed solid sections.
+Hot sections contribute a one-section halo on every side, including diagonals.
+Already-built cold sections can defer nonurgent mesh work. Visible and urgent
+changes take priority. Sodium integration uses the version pinned above. Cold opaque
+geometry retirement is opt-in and uses the renderer's allocation lifecycle.
+
+Enable the profiler overlay to view frame-time history. Enable diagnostics and run
+`/dynamicchunkie diagnostics export` to save a sampled snapshot under the game's
+`tmp/dynamicchunkie/` directory.
+
+
+## Reproducible benchmarks
+
+Run `./gradlew runClientGameTest -Pbenchmark` for the hot/soft comparison.
+Use `-Pbenchmark=workloads` for entity farms and particles or `-Pbenchmark=travel`
+for travel scenes. Add `-PwithSodium` to exercise the pinned Sodium renderer.
+Results appear under `build/benchmarks/`. Run GPU benchmarks one client at a time.
+
+Run `./gradlew dependencyInventory secureLauncherMetadata` to generate the resolved dependency list and patched base launcher metadata in `tmp/`. The installed launcher manages its own libraries.

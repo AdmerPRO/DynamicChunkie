@@ -9,8 +9,8 @@ It has no reflection, replacement renderer or server component. Optional conserv
 ## Install and build
 
 Install Fabric for Minecraft 26.3. Put Fabric API and
-`build/libs/dynamicchunkie-0.1.0.jar` in the instance's `mods` directory.
-Do not install the sources JAR. The mod version stays at **0.1.0** until explicitly changed by the user.
+`build/libs/dynamicchunkie-0.2.0.jar` in the instance's `mods` directory.
+Do not install the sources JAR. The mod version stays at **0.2.0** until explicitly changed by the user.
 
 With JDK 25 selected:
 

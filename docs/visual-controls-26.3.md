@@ -1,8 +1,6 @@
 # Visual controls on master (Minecraft 26.3)
 
-These additions are implemented only on master. Other version branches and their
-artifacts are unchanged. The mod version is still 0.1.0; no release has been published
-by this work. New visual controls are opt-in through Mod Menu or JSON.
+This page describes the Minecraft 26.3 build of DynamicChunkie 0.2.0. Enable optional visual controls through Mod Menu or JSON. See [PORTS.md](../PORTS.md) for other supported versions.
 
 ## Terrain Section Culling
 

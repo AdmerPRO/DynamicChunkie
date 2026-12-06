@@ -1,5 +1,10 @@
 # Changelog
 
+## DynamicChunkie v0.2.0
+
+- Updated the mod version to 0.2.0 across all 16 Fabric builds. Choose the file for your exact Minecraft version: 1.21.1–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 or 26.3.
+- Existing 0.1.0 configurations carry over. Gameplay features and defaults are unchanged in this release.
+
 ## DynamicChunkie v0.1.0 — First release
 
 The first release of DynamicChunkie introduces the client-side dynamic Render Distance system and its initial supported Minecraft ports.

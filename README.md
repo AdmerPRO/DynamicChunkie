@@ -1,13 +1,13 @@
 # DynamicChunkie — Minecraft 1.21.8
 
 **Minecraft 1.21.8**, Java 21, Fabric Loader 0.20.1+, Fabric API **0.136.1+1.21.8**.
-Author: **AdmerPRO**. Version: **0.1.0**. License: **GPL-3.0-only**.
+Author: **AdmerPRO**. Version: **0.2.0**. License: **GPL-3.0-only**.
 This artifact targets 1.21.8 specifically. [Branch matrix](PORTS.md).
 
 ## Install and build
 
 Build: ./gradlew build (Windows: gradlew.bat build).
-Install build/libs/dynamicchunkie-mc1.21.8-0.1.0.jar and Fabric API in mods.
+Install build/libs/dynamicchunkie-mc1.21.8-0.2.0.jar and Fabric API in mods.
 Do not install the sources JAR.
 
 Optional Sodium: **mc1.21.8-0.7.3-fabric**. Optional Mod Menu: **15.0.2**.

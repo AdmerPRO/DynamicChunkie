@@ -1,7 +1,7 @@
 # Branch target: Minecraft 1.21.11
 
 This branch builds a **Minecraft 1.21.11** artifact. It does not declare compatibility
-with all 1.21.x releases. Mod version stays 0.1.0. Master targets Minecraft 26.3.
+with all 1.21.x releases. Mod version stays 0.2.0. Master targets Minecraft 26.3.
 Java 21, Fabric API 0.141.6+1.21.11, Mod Menu 17.0.1 and Sodium 0.8.14+mc1.21.11 are used.
 
 # DynamicChunkie
@@ -15,8 +15,8 @@ It has no reflection, replacement renderer, new culling algorithm, or server com
 ## Install and build
 
 Install Fabric for Minecraft 1.21.11. Put Fabric API and
-`build/libs/dynamicchunkie-mc1.21.11-0.1.0.jar` in the instance's `mods` directory.
-Do not install the sources JAR. The mod version stays at **0.1.0** until explicitly changed by the user.
+`build/libs/dynamicchunkie-mc1.21.11-0.2.0.jar` in the instance's `mods` directory.
+Do not install the sources JAR. The mod version stays at **0.2.0** until explicitly changed by the user.
 
 With JDK 21 selected:
 

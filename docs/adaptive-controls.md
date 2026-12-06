@@ -1,4 +1,4 @@
-# Adaptive controls (0.1.0)
+# Adaptive controls (0.2.0)
 
 All options are available in Mod Menu and `config/dynamicchunkie.json`. The example
 configuration includes the defaults. Simulation Distance remains untouched.

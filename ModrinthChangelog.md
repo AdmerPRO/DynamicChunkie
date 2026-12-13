@@ -2,9 +2,6 @@
 
 ## DynamicChunkie v0.2.0
 
-- Updated the mod version to 0.2.0 across all 16 Fabric builds. Choose the file for your exact Minecraft version: 1.21.1–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 or 26.3.
-- Existing 0.1.0 configurations carry over.
-
 ### Adaptive visuals
 
 - Conservative 16×16×16 Terrain Section Culling for vanilla and the supported Sodium build,

@@ -90,7 +90,7 @@ public final class DebugOverlay {
 
     public static void register() {
         HudElementRegistry.attachElementBefore(VanillaHudElements.CHAT,
-                Identifier.fromNamespaceAndPath("dynamicchunkie", "debug"), (graphics, tickCounter) -> {
+                Identifier.fromNamespaceAndPath("dynamicchunkie", "debug"), graphics -> {
             Minecraft client = Minecraft.getInstance();
             if (client.player == null || client.gui.hud.isHidden()) return;
             var settings = DynamicChunkie.settings();

@@ -1,14 +1,14 @@
 # DynamicChunkie
 
 A client-only Fabric mod that adjusts Minecraft's Render Distance using nearby geometry.
-MVP for **Minecraft 26.3**, Java 25, Fabric Loader 0.20.1 or newer, and Fabric API
-0.166.2+26.3. It uses focused client mixins to retain existing render-section storage, with optional
-integration for Sodium 0.9.3-beta.1+mc26.3.
+MVP for **Minecraft 26.4**, Java 25, Fabric Loader 0.20.1 or newer, and Fabric API
+0.169.4+26.4. It uses focused client mixins to retain existing render-section storage, with optional
+integration for Sodium 0.9.4+mc26.4.
 It has no reflection, replacement renderer or server component. Optional conservative terrain section culling and entity occlusion are described below. Simulation Distance is never read or modified.
 
 ## Install and build
 
-Install Fabric for Minecraft 26.3. Put Fabric API and
+Install Fabric for Minecraft 26.4. Put Fabric API and
 `build/libs/dynamicchunkie-0.2.0.jar` in the instance's `mods` directory.
 Do not install the sources JAR. The mod version stays at **0.2.0** until explicitly changed by the user.
 
@@ -28,7 +28,7 @@ Windows: `gradlew.bat build`. Gradle downloads build dependencies on the first r
 
 The mod creates `config/dynamicchunkie.json` at startup. An example is included at
 [config/dynamicchunkie.example.json](config/dynamicchunkie.example.json).
-For an in-game settings screen, optionally install **Mod Menu 21.0.1** for 26.3.
+For an in-game settings screen, optionally install **Mod Menu 22.0.0-rc.1** for 26.4.
 Open **Mods → DynamicChunkie → Configure**. The pages cover environment targets, timing, performance/cache budgets, teleport/loading,
 entity distances and category limits, particle types/priorities, terrain culling and the profiler. Save validates and applies settings
 immediately and writes the JSON file. Cancel/Escape discards edits; Defaults resets the
@@ -130,19 +130,19 @@ Sky detection uses the loaded column's existing heightmap. Direction vectors are
 vanilla raycasting still creates small temporary objects. Config writes occur at lifecycle,
 command and manual-setting changes, never on each analysis or transition.
 
-This port uses Minecraft 26.3's unobfuscated official class names, Fabric Loom 1.17.21,
-and Gradle 9.6.0; Yarn mappings and JAR remapping are no longer needed.
+This port uses Minecraft 26.4's unobfuscated official class names, Fabric Loom 1.20.2,
+and Gradle 9.9.0; Yarn mappings and JAR remapping are no longer needed.
 The selected Minecraft JAR's `Options`, `OptionInstance.IntRange`, raycast APIs,
 and GUI extraction APIs were inspected during the port.
-See [Fabric's 26.3 migration notes](https://www.fabricmc.net/2026/09/15/263.html).
+The previous 26.3 target remains available on the `26.3` branch.
 The debug HUD uses Fabric's `HudElementRegistry` and the game's `GuiGraphicsExtractor`.
 
 The earlier 1.21.1 implementation remains in Git history. The current artifact targets
-26.3 only; keep an existing `config/dynamicchunkie.json` to preserve settings across the upgrade.
+26.4 only; keep an existing `config/dynamicchunkie.json` to preserve settings across the upgrade.
 
 ## Retaining nearby chunks without full rebuilds
 
-In vanilla 26.3, the RD comparison in `LevelExtractor.extract` calls `allChanged`.
+In vanilla 26.4, the RD comparison in `LevelExtractor.extract` calls `allChanged`.
 That recreates update tracking and tells `LevelRenderer` to invalidate compiled geometry,
 release all section buffers, and recreate the view area. Merely stepping the slider slowly
 therefore still causes repeated full rebuilds.
@@ -175,8 +175,8 @@ storage handling.
 
 ### Sodium compatibility
 
-**Tested: Sodium 0.9.3-beta.1+mc26.3** (Modrinth version
-`mc26.3-0.9.3-beta.1-fabric`). Sodium is optional and is not bundled or required at runtime.
+**Tested: Sodium 0.9.4+mc26.4** (Modrinth version
+`mc26.4-0.9.4-fabric`). Sodium is optional and is not bundled or required at runtime.
 
 Earlier builds disabled reuse with Sodium, which allowed its separate RD-triggered
 `SodiumWorldRenderer.reload()` to destroy/recreate its section manager on each step.
@@ -199,7 +199,7 @@ can still cause frame-time spikes; this change does not promise zero lag.
 
 ## Validation and manual acceptance checks
 
-61 unit tests on master cover environment scoring, altitude gating, profile interpolation,
+80 unit tests on master cover environment scoring, altitude gating, profile interpolation,
 validated settings, stable targets, exact chunk DDA, adaptive performance/cache policies
 and teleport/combat recovery. Graphical regressions check near-mesh reuse, block updates,
 genuine reloads, entity visibility and movement/block breaking during resource reloads.
@@ -233,7 +233,7 @@ The separate test mod creates a disposable world; it is not included in the rele
 It checks section/mesh identity during repeated distance changes, unchanged Simulation
 Distance, correct mesh refresh after block changes, and the continued ability to perform a genuine renderer reload.
 Unit tests also cover target stability and oscillation at cave entrances.
-Run `./gradlew runClientGameTest -PwithSodium` for the Sodium 0.9.3-beta.1 + Mod Menu 21.0.1
+Run `./gradlew runClientGameTest -PwithSodium` for the Sodium 0.9.4 + Mod Menu 22.0.0-rc.1
 integration suite; `./gradlew runClient -PwithSodium` starts that development setup.
 The property adds these mods to the development runtime only; neither is bundled.
 
@@ -311,7 +311,7 @@ See [PORTS.md](PORTS.md) for maintained Minecraft branches and validation covera
 See [adaptive policies](docs/adaptive-controls.md) for prediction, frame-time budgets,
 memory accounting, teleport/combat rules, transparent loading and manual validation.
 
-Separate branches and artifacts are available for **26.2, 26.1.2, 26.1.1 and 26.1**
+Separate branches and artifacts are available for **26.3, 26.2, 26.1.2, 26.1.1 and 26.1**
 (Java 25), alongside the existing 1.21.x ports. Use the JAR for your exact Minecraft
 version; dependency selections and validation are listed in [PORTS.md](PORTS.md).
 
@@ -337,7 +337,7 @@ native 16×16×16 block volume; this does not add a replacement renderer.
   visible sections and important updates continue through the native pipeline.
 
 The filter works in 3D when looking down during flight. Vanilla and the pinned
-Sodium 0.9.3-beta.1+mc26.3 are supported. Iris or an unknown Sodium version disables
+Sodium 0.9.4+mc26.4 are supported. Iris or an unknown Sodium version disables
 this extra filter. Snapshots exceeding `hotSoftScanBudgetMicros` (default 1500,
 validated 250–10000) fall back to native visibility. The working set is bounded
 at 32768 candidates and 8192 deferred coordinates. Camera-visible deferred work
@@ -372,7 +372,7 @@ under `tmp/security/`. These checks do not bundle analysis tools into the mod.
 
 ## Patched game libraries
 
-The 26.3 build pins LZ4 1.11.4, Guava 33.8.0-jre, Netty 4.2.21.Final and
+The 26.4 build pins LZ4 1.11.4, Guava 33.8.0-jre, Netty 4.2.21.Final and
 Log4j 2.26.1. Netty and Log4j modules stay aligned. Patch levels are maintained in
 `config/security-versions.properties`. Client tests check the libraries actually
 loaded by Minecraft and exercise LZ4 compression.
@@ -388,12 +388,12 @@ metadata for an instance (requires Python 3):
 To audit that generated metadata separately:
 
 ```sh
-python3 scripts/audit-dependencies.py tmp/launcher/26.3.json --launcher --output tmp/security/launcher-osv.json
+python3 scripts/audit-dependencies.py tmp/launcher/26.4.json --launcher --output tmp/security/launcher-osv.json
 ```
 
-The output is `tmp/launcher/26.3.json`: complete Minecraft 26.3 base metadata with
+The output is `tmp/launcher/26.4.json`: complete Minecraft 26.4 base metadata with
 updated Maven URLs, checksums, sizes and native classifiers. The task reads Loom's
-26.3 metadata cache and checks the replacement artifacts on Maven Central. It
+26.4 metadata cache and checks the replacement artifacts on Maven Central. It
 does not modify an installed launcher or overwrite the source metadata.
 
 Apply these library entries through the launcher's per-instance library/version
@@ -402,7 +402,7 @@ Minecraft metadata; it must not replace an inherited Fabric loader definition.
 Launcher-specific installation and unrelated mods require their own compatibility
 checks. Other Minecraft version branches are unchanged.
 
-### Diagnostics and analysis budgets (26.3)
+### Diagnostics and analysis budgets (26.4)
 
 Open **Performance tools** on the terrain page in Mod Menu. The default HUD and CPU sampling interval is 250 ms. The graph still records each frame. CPU samples divide elapsed thread CPU time by the number of intervening frames. GPU utilization reads Minecraft's last published value. Missing GPU data appears as unavailable.
 

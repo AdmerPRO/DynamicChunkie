@@ -274,8 +274,8 @@ public final class ConfigScreen extends Screen {
         else error = text("saveFailed");
     }
     @Override public void onClose() { minecraft.gui.setScreen(parent); }
-    @Override public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    @Override public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         graphics.text(font, title, (width - font.width(title)) / 2, 10, 0xFFFFFFFF);
         Component pageTitle = page>=toolsStart()?text("performanceTools"):page>=particleStart()?text("particleTypes"):page>=14?Component.literal("Entity limits / "+(page-13)):text("page." + page);
         graphics.text(font, pageTitle, (width - font.width(pageTitle)) / 2, 45, 0xFFFFFFFF);

@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.17.21'
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
     id 'maven-publish'
     id 'pmd'
 }
@@ -29,14 +29,14 @@ configurations.configureEach {
     }
 }
 dependencies {
-    minecraft 'com.mojang:minecraft:26.3'
+    minecraft 'com.mojang:minecraft:26.4'
     implementation 'net.fabricmc:fabric-loader:0.20.1'
-    implementation 'net.fabricmc.fabric-api:fabric-api:0.166.2+26.3'
-    compileOnly 'maven.modrinth:sodium:mc26.3-0.9.3-beta.1-fabric'
-    compileOnly 'maven.modrinth:modmenu:21.0.1'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.169.4+26.4'
+    compileOnly 'maven.modrinth:sodium:mc26.4-0.9.4-fabric'
+    compileOnly 'maven.modrinth:modmenu:22.0.0-rc.1'
     if (providers.gradleProperty('withSodium').isPresent()) {
-        runtimeOnly 'maven.modrinth:sodium:mc26.3-0.9.3-beta.1-fabric'
-        runtimeOnly 'maven.modrinth:modmenu:21.0.1'
+        runtimeOnly 'maven.modrinth:sodium:mc26.4-0.9.4-fabric'
+        runtimeOnly 'maven.modrinth:modmenu:22.0.0-rc.1'
     }
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
@@ -78,12 +78,12 @@ tasks.register('dependencyInventory') {
     }
 }
 tasks.register('secureLauncherMetadata', Exec) {
-    description = 'Generate patched Minecraft 26.3 base metadata under ignored tmp/launcher; does not change installed launchers'
+    description = 'Generate patched Minecraft 26.4 base metadata under ignored tmp/launcher; does not change installed launchers'
     group = 'verification'
     workingDir = projectDir
     commandLine 'python3', 'scripts/patch_launcher_libraries.py',
-            '--input', new File(gradle.gradleUserHomeDir, 'caches/fabric-loom/26.3/mojang_minecraft_info.json').absolutePath,
-            '--output', layout.projectDirectory.file('tmp/launcher/26.3.json').asFile.absolutePath
+            '--input', new File(gradle.gradleUserHomeDir, 'caches/fabric-loom/26.4/mojang_minecraft_info.json').absolutePath,
+            '--output', layout.projectDirectory.file('tmp/launcher/26.4.json').asFile.absolutePath
 }
 processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }
 

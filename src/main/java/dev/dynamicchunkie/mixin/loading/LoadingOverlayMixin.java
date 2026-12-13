@@ -13,11 +13,11 @@ import org.spongepowered.asm.mixin.injection.ModifyVariable;
 @Mixin(LoadingOverlay.class)
 abstract class LoadingOverlayMixin {
     @WrapMethod(method="extractRenderState")
-    private void dynamicchunkie$barOnly(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float delta,Operation<Void> original) {
-        if (!LoadingPresentation.simple()) {original.call(graphics,mouseX,mouseY,delta);return;}
+    private void dynamicchunkie$barOnly(GuiGraphicsExtractor graphics,Operation<Void> original) {
+        if (!LoadingPresentation.simple()) {original.call(graphics);return;}
         int y=(int)(graphics.guiHeight()*.8325);
         graphics.enableScissor(0,y-6,graphics.guiWidth(),y+6);
-        try {original.call(graphics,mouseX,mouseY,delta);}
+        try {original.call(graphics);}
         finally {graphics.disableScissor();}
     }
     @WrapOperation(method="extractRenderState",at=@At(value="INVOKE",

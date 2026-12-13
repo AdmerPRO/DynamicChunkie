@@ -18,11 +18,11 @@ abstract class WorldLoadingScreenMixin extends Screen {
     protected WorldLoadingScreenMixin() {super(Component.empty());}
 
     @Inject(method="extractBackground",at=@At("HEAD"),cancellable=true)
-    private void dynamicchunkie$transparentBackground(GuiGraphicsExtractor graphics,int x,int y,float delta,CallbackInfo ci) {
+    private void dynamicchunkie$transparentBackground(GuiGraphicsExtractor graphics,CallbackInfo ci) {
         if (LoadingPresentation.simple()) ci.cancel();
     }
     @Inject(method="extractRenderState",at=@At("HEAD"),cancellable=true)
-    private void dynamicchunkie$progressOnly(GuiGraphicsExtractor graphics,int mouseX,int mouseY,float delta,CallbackInfo ci) {
+    private void dynamicchunkie$progressOnly(GuiGraphicsExtractor graphics,CallbackInfo ci) {
         if (!LoadingPresentation.simple()) return;
         long now=System.nanoTime();
         if (now-dynamicchunkie$lastNarration>2_000_000_000L) {

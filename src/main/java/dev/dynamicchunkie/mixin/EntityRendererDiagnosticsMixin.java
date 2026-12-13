@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(EntityRenderer.class)
 abstract class EntityRendererDiagnosticsMixin {
-    // In 26.3 the first return rejects the entity's native distance/visibility predicate.
+    // In 26.4 the first return rejects the entity's native distance/visibility predicate.
     @Inject(method="shouldRender", at=@At(value="RETURN", ordinal=0))
     private void dynamicchunkie$distance(Entity entity, Frustum frustum, double x, double y, double z,
                                          float partialTick, CallbackInfoReturnable<Boolean> result) {

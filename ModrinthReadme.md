@@ -9,7 +9,7 @@ DynamicChunkie is a client-side Fabric mod that adjusts Minecraft's Render Dista
 
 Use the file built for your exact Minecraft version. The branches and artifacts target these releases:
 
-- Minecraft **26.3**, **26.2**, **26.1.2**, **26.1.1**, **26.1**
+- Minecraft **26.4**, **26.3**, **26.2**, **26.1.2**, **26.1.1**, **26.1**
 - Minecraft **1.21.1–1.21.11**, with a separate target for each patch version
 
 ## What it does

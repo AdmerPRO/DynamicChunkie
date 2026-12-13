@@ -5,7 +5,8 @@ License: **GPL-3.0-only**. No Simulation Distance/server simulation changes.
 
 | Branch | Minecraft | Java |
 | --- | --- | --- |
-| master | 26.3 | 25 |
+| master | 26.4 | 25 |
+| 26.3 | 26.3 | 25 |
 | 26.2 | 26.2 | 25 |
 | 26.1.2 | 26.1.2 | 25 |
 | 26.1.1 | 26.1.1 | 25 |
@@ -77,3 +78,15 @@ filtering, hot/soft sections and the profiler. Renderer hooks follow the Minecra
 and Sodium versions selected by the branch. Vanilla and Sodium have client world
 tests on 1.21.5–1.21.11 and 26.x. Versions 1.21.1–1.21.4 have startup smoke tests
 and an in-world benchmark command. Use their branch README for the measurement procedure.
+
+## Minecraft 26.4 port (2026-12-13)
+
+Master targets Minecraft 26.4 with Fabric API 0.169.4+26.4, Sodium
+0.9.4+mc26.4 and Mod Menu 22.0.0-rc.1. Mod version remains 0.2.0.
+The previous master commit is preserved on branch `26.3`.
+
+Validation: Gradle 9.9.0 / Loom 1.20.2 / JDK 25 build, PMD and all 80 unit
+tests pass. The complete client game-test suite passes with vanilla rendering
+and with Sodium/Mod Menu, covering render-cache retention, block updates,
+entity and terrain culling, hot/soft sections, transparent reloads and settings.
+The five launcher-metadata Python tests also pass.

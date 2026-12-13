@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate patched Minecraft 26.3 base-version metadata without modifying the input or launcher."""
+"""Generate patched Minecraft 26.4 base-version metadata without modifying the input or launcher."""
 import argparse
 import copy
 import json
@@ -51,8 +51,8 @@ def artifact_metadata(path):
 
 
 def patch_document(document, versions, resolve=artifact_metadata):
-    if document.get('id') != '26.3' or document.get('inheritsFrom'):
-        raise ValueError('Input must be complete Minecraft 26.3 base metadata, not an inherited Fabric profile')
+    if document.get('id') != '26.4' or document.get('inheritsFrom'):
+        raise ValueError('Input must be complete Minecraft 26.4 base metadata, not an inherited Fabric profile')
     result = copy.deepcopy(document)
     found = set()
     changed = []
@@ -84,8 +84,8 @@ def patch_document(document, versions, resolve=artifact_metadata):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--input', required=True, type=Path, help='Complete Minecraft 26.3 version JSON')
-    parser.add_argument('--output', type=Path, default=Path('tmp/launcher/26.3.json'))
+    parser.add_argument('--input', required=True, type=Path, help='Complete Minecraft 26.4 version JSON')
+    parser.add_argument('--output', type=Path, default=Path('tmp/launcher/26.4.json'))
     parser.add_argument('--versions', type=Path, default=Path('config/security-versions.properties'))
     args = parser.parse_args()
     try:

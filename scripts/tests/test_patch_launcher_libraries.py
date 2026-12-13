@@ -16,7 +16,7 @@ class LauncherPatchTest(unittest.TestCase):
                        'io.netty:netty-handler:4.2.16.Final',
                        'io.netty:netty-transport-native-epoll:4.2.16.Final:linux-x86_64',
                        'org.apache.logging.log4j:log4j-api:2.26.0', 'org.example:unchanged:1.0']
-        self.source = {'id': '26.3', 'mainClass': 'net.minecraft.client.main.Main',
+        self.source = {'id': '26.4', 'mainClass': 'net.minecraft.client.main.Main',
                        'downloads': {'client': {'url': 'unchanged-client'}},
                        'libraries': [{'name': c, 'downloads': {'artifact': {'url': 'old-url'}},
                                       'rules': [{'action': 'allow', 'os': {'name': 'linux'}}]} for c in coordinates]}
@@ -37,7 +37,7 @@ class LauncherPatchTest(unittest.TestCase):
         self.assertEqual(result['libraries'][-1], original['libraries'][-1])
 
     def test_rejects_wrong_version_and_inherited_profiles(self):
-        for changes in ({'id': '1.21.11'}, {'inheritsFrom': '26.3'}):
+        for changes in ({'id': '1.21.11'}, {'inheritsFrom': '26.4'}):
             with self.assertRaises(ValueError):
                 patch.patch_document({**self.source, **changes}, self.versions, self.resolve)
 

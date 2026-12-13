@@ -1,3 +1,9 @@
+## Minecraft 26.4 port
+
+- Updated the master build to Minecraft 26.4, Fabric API 0.169.4+26.4, Sodium 0.9.4 and Mod Menu 22.0.0-rc.1.
+- Adapted screen, HUD and loading-screen extraction to the 26.4 API.
+- Kept the mod version at 0.2.0; the previous Minecraft target remains on branch `26.3`.
+
 # Changelog
 
 ## DynamicChunkie v0.2.0

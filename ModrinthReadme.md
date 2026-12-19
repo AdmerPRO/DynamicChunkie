@@ -18,7 +18,7 @@ Use the file built for your exact Minecraft version. The branches and artifacts 
 - Samples forward, backward, left, right, up, down and diagonal directions. It accounts for openness, sky visibility, altitude and the direction you are facing.
 - Predicts a little ahead during fast Elytra flight using movement and look direction.
 - Smooths the environment score and uses a dead zone to limit unnecessary changes.
-- Normally increases distance by up to 2 chunks per second. After a teleport or dimension change, it starts at the configured minimum (at least 2) and increases by 1 chunk per second. Recent combat skips or ends the gradual recovery.
+- On all supported versions, normal changes move one chunk at a time in either direction. With optional teleport recovery enabled, after a teleport or dimension change, it starts at the configured minimum (at least 2) and increases by 1 chunk per second. Recent combat skips or ends the gradual recovery.
 - Adjusts its analysis interval to movement: typically 1500 ms while stationary, 750 ms while walking and 250 ms during Elytra flight. A bounded cache reuses recent analysis when the position and view have not changed and the world has not been edited.
 - Uses frame time, available GPU timing and render-thread CPU time to lower the distance ceiling under sustained load and raise it gradually when there is headroom.
 - Keeps nearby vanilla or supported Sodium render geometry alive across Render Distance changes.

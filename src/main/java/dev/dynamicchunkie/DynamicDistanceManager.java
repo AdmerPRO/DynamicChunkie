@@ -137,7 +137,7 @@ public final class DynamicDistanceManager {
         if (current!=bounded) {ownership.set(bounded);return;}
         if (target>current && (settings.enableFpsAdaptive || settings.enableHardwareAdaptive) && performance.growthBlocked(now)) return;
         if (target>current && settings.enableHardwareAdaptive && !client.levelRenderer.hasRenderedAllSections()) return;
-        if (Math.abs(target-current)<=settings.deadZoneChunks) return;
+        if (current == target) return;
         int next=transitions.next(current,target,now,settings.transitionIntervalMs);
         if (next!=current) {ownership.set(settings.bound(next));}
     }

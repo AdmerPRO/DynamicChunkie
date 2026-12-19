@@ -100,9 +100,9 @@ value from Y=160–240. Altitude alone cannot increase the score in a tight room
 Disabling sky detection also disables the sky-based cave ceiling.
 
 An exponential moving average, target hysteresis, integer dead zone, a target stability
-window, and a minimum change interval prevent rapid oscillation. Reductions apply directly;
-normal increases are limited to two chunks per second (the default is +2 each second).
-Longer configured transition intervals remain available. A teleport or dimension change
+window, and a minimum change interval prevent rapid oscillation. Normal changes move one chunk at a time in either direction,
+up to twice per second by default. Environment rays pass through leaves and still
+stop at the terrain behind them. With optional teleport recovery enabled, the distance
 starts at `max(2, minRenderDistance)` and recovers by one chunk per second. Attacking or
 being hurt exempts the player for `combatGraceMs`; combat during recovery cancels the
 slow ramp. All changes respect configured limits.
@@ -203,7 +203,7 @@ following environmental checks remain manual:
    mountain around Y=160, then above Y=240; the default open-terrain target remains 16.
 5. Enter a sealed small room at Y=240. Target must decrease despite altitude.
 6. Walk repeatedly through a cave entrance. Confirm score smoothing, the one-chunk dead
-   zone, target stability window, and no more than one RD change per transition interval.
+   zone, target stability window, and one-chunk steps in both directions.
    Normal growth defaults to +2 chunks/s; teleport recovery grows +1 chunk/s.
 7. Fly Elytra over open terrain, then through a safe enclosed passage. Check increased
    sample frequency, open-flight growth and enclosed-flight reduction.

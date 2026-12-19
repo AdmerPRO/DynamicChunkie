@@ -82,7 +82,7 @@ public final class HotSoftBenchmark implements FabricClientGameTest {
             String renderer=net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("sodium")?"sodium":"vanilla";
             Path directory=Path.of(System.getProperty("dynamicchunkie.benchmarkOutput","../../benchmarks"));Files.createDirectories(directory);
             String name="hot-soft-"+renderer+"-"+System.currentTimeMillis();
-            var report=new LinkedHashMap<String,Object>();report.put("minecraft","26.1.2");report.put("modVersion","0.2.0");
+            var report=new LinkedHashMap<String,Object>();report.put("minecraft","26.1.2");report.put("modVersion","0.2.1");
             report.put("orderSeed",seed);report.put("renderer",renderer);report.put("java",System.getProperty("java.version"));report.put("os",System.getProperty("os.name"));
             report.put("processors",Runtime.getRuntime().availableProcessors());report.put("warmupTicks",warmup);report.put("sampleTicks",samples);report.put("repeats",repeats);
             report.put("inactivityFpsLimit","MINIMIZED");report.put("throttleGuard",true);

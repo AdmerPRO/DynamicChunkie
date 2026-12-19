@@ -7,12 +7,20 @@ class DistanceTransitionsTest {
     private void observe(DistanceTransitions t,double x,long now,boolean hurt) {
         t.observe(world,x,64,0,0,hurt,now,true,48,5000);
     }
-    @Test void normalGrowthIsTwoPerSecondAndDecreaseIsImmediate() {
+    @Test void normalTransitionsTakeOneStepAtATimeInEitherDirection() {
         var t=new DistanceTransitions();t.pause(1_000_000_000L);
-        assertEquals(2,t.next(2,16,1_999_000_000L,1000));
-        assertEquals(4,t.next(2,16,2_000_000_000L,1000));
-        assertEquals(6,t.next(4,16,3_000_000_000L,1000));
-        assertEquals(2,t.next(16,2,3_001_000_000L,1000));
+        assertEquals(2,t.next(2,16,1_499_000_000L,1000));
+        assertEquals(3,t.next(2,16,1_500_000_000L,1000));
+        assertEquals(4,t.next(3,16,2_000_000_000L,1000));
+        assertEquals(4,t.next(4,2,2_001_000_000L,1000));
+        assertEquals(3,t.next(4,2,2_500_000_000L,1000));
+        assertEquals(2,t.next(3,2,3_000_000_000L,1000));
+    }
+    @Test void newConfigsKeepTheCurrentDistanceOnTeleport() {
+        var t=new DistanceTransitions();
+        boolean enabled=new dev.dynamicchunkie.DynamicChunkieConfig().enableTeleportRecovery;
+        assertFalse(t.observe(world,0,64,0,0,false,0,enabled,48,5000));
+        assertFalse(t.observe(world,160,64,0,0,false,1_000_000_000L,enabled,48,5000));
     }
     @Test void teleportStartsAtMinimumAndRecoversOnePerSecond() {
         var t=new DistanceTransitions();
@@ -37,7 +45,7 @@ class DistanceTransitionsTest {
     }
     @Test void pausesDoNotAccumulateAnIncreaseBurst() {
         var t=new DistanceTransitions();t.pause(1_000_000_000L);
-        assertEquals(4,t.next(2,32,100_000_000_000L,1000));
-        assertEquals(6,t.next(4,32,200_000_000_000L,10000));
+        assertEquals(3,t.next(2,32,100_000_000_000L,1000));
+        assertEquals(5,t.next(4,32,200_000_000_000L,10000));
     }
 }

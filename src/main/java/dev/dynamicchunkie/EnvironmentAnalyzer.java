@@ -18,7 +18,9 @@ public final class EnvironmentAnalyzer {
     public void reset() { rays.reset(); }
     public EnvironmentScore evaluate(Minecraft client, RuntimeSettings c, RaycastAnalyzer.Sample r,long deadline) {
         var p = client.player;
-        boolean sky = c.enableSkyDetection && client.level.canSeeSky(p.blockPosition());
+        var eye = net.minecraft.core.BlockPos.containing(p.getEyePosition());
+        boolean sky = c.enableSkyDetection && client.level.dimensionType().hasSkyLight()
+                && (client.level.canSeeSky(eye) || r.up() == 1 && client.level.canSeeSky(eye.above(32)));
         double altitude = p.getY();
         double directional = c.enableDirectionalVisibility ?
                 dev.dynamicchunkie.adaptive.AnalysisPolicy.directional(r.horizontal(),r.front(),r.gaze()) : r.horizontal();

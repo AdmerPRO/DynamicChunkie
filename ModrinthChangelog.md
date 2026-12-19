@@ -1,5 +1,10 @@
 # Changelog
 
+## DynamicChunkie v0.2.1
+
+- Environment detection sees through leaves in tree canopies.
+- Render distance changes one chunk at a time. Teleport recovery is opt-in for new configurations.
+
 ## DynamicChunkie v0.2.0
 
 - Updated the mod version to 0.2.0 across all 16 Fabric builds. Choose the file for your exact Minecraft version: 1.21.1–1.21.11, 26.1, 26.1.1, 26.1.2, 26.2 or 26.3.

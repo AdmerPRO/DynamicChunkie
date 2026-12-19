@@ -28,7 +28,7 @@ Commands: /dynamicchunkie toggle and /dynamicchunkie debug.
 Defaults: min RD 2, max RD 32; tunnel 2, small cave 4, large cave 10,
 covered open area 12, surface/mountain/high altitude 16. Analysis 750 ms,
 target stability 1500 ms, dead zone 1 chunk, minimum transition interval 1000 ms.
-Accepted targets apply abruptly without intermediate one-chunk steps.
+The distance changes one chunk per step in either direction. Environment rays pass through leaves. Teleport recovery is opt-in.
 Saved custom values remain unchanged; choose Defaults to adopt these defaults.
 Internal restoration fields are not exposed in the settings screen.
 

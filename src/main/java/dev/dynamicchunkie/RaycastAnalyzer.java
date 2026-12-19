@@ -1,6 +1,12 @@
 package dev.dynamicchunkie;
 
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
@@ -164,8 +170,12 @@ public final class RaycastAnalyzer {
         // Check only chunks traversed by this ray; querying availability never requests chunks.
         // Unknown terrain is treated as blocked, never as open air.
         if (!ChunkRayTraversal.allLoaded(start.x, start.z, end.x, end.z, loaded)) return 0;
-        var hit = world.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER,
-                ClipContext.Fluid.NONE, player));
+        var hit = world.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, player) {
+            @Override
+            public VoxelShape getBlockShape(BlockState state, BlockGetter level, BlockPos pos) {
+                return state.is(BlockTags.LEAVES) ? Shapes.empty() : super.getBlockShape(state, level, pos);
+            }
+        });
         return hit.getType() == HitResult.Type.MISS ? 32 : start.distanceTo(hit.getLocation());
     }
 }

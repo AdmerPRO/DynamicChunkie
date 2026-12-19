@@ -9,8 +9,8 @@ The optional terrain filter and entity occlusion checks run on the client using 
 ## Install and build
 
 Install Fabric for Minecraft 26.1.1. Put Fabric API and
-`build/libs/dynamicchunkie-mc26.1.1-0.2.0.jar` in the instance's `mods` directory.
-Do not install the sources JAR. The mod version stays at **0.2.0** until explicitly changed by the user.
+`build/libs/dynamicchunkie-mc26.1.1-0.2.1.jar` in the instance's `mods` directory.
+Do not install the sources JAR. The mod version stays at **0.2.1** until explicitly changed by the user.
 
 With JDK 25 selected:
 

@@ -3,7 +3,7 @@ plugins {
     id 'maven-publish'
     id 'pmd'
 }
-version = '0.2.0'
+version = '0.2.1'
 group = 'dev.dynamicchunkie'
 base { archivesName = 'dynamicchunkie-mc26.1.1' }
 repositories {

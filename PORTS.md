@@ -1,6 +1,6 @@
 # Branches and validation
 
-Version **0.2.0** on every branch. Author: **AdmerPRO**.
+Version **0.2.1** on every branch. Author: **AdmerPRO**.
 License: **GPL-3.0-only**. No Simulation Distance/server simulation changes.
 
 | Branch | Minecraft | Java |

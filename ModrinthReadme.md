@@ -2,7 +2,7 @@
 
 DynamicChunkie is a client-side Fabric mod that adjusts Minecraft's Render Distance to the space around you. Narrow tunnels can use a short distance, while open caves and landscapes can use more. It also includes entity occlusion culling and keeps nearby rendered geometry when the distance changes.
 
-**Current release: v0.2.0**
+**Current release: v0.2.1**
 **Author:** AdmerPRO · **License:** GNU GPL v3.0 (GPL-3.0-only) · **Client-side only**
 
 ## Supported Minecraft versions

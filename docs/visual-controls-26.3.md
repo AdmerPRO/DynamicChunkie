@@ -1,6 +1,6 @@
 # Visual controls on master (Minecraft 26.3)
 
-This page describes the Minecraft 26.3 build of DynamicChunkie 0.2.0. Enable optional visual controls through Mod Menu or JSON. See [PORTS.md](../PORTS.md) for other supported versions.
+This page describes the Minecraft 26.3 build of DynamicChunkie 0.2.1. Enable optional visual controls through Mod Menu or JSON. See [PORTS.md](../PORTS.md) for other supported versions.
 
 ## Terrain Section Culling
 

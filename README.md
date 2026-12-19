@@ -9,8 +9,8 @@ It has no reflection, replacement renderer or server component. Optional conserv
 ## Install and build
 
 Install Fabric for Minecraft 26.4. Put Fabric API and
-`build/libs/dynamicchunkie-0.2.0.jar` in the instance's `mods` directory.
-Do not install the sources JAR. The mod version stays at **0.2.0** until explicitly changed by the user.
+`build/libs/dynamicchunkie-0.2.1.jar` in the instance's `mods` directory.
+Do not install the sources JAR. The mod version stays at **0.2.1** until explicitly changed by the user.
 
 With JDK 25 selected:
 
@@ -409,3 +409,7 @@ Open **Performance tools** on the terrain page in Mod Menu. The default HUD and 
 Environment sampling, occlusion checks and entity selection share a cooperative 2,500 µs tick deadline. Native operations already in progress can overrun the deadline. Analysis entries, entity decisions and deferred rebuilds use separate estimated metadata budgets in KiB. The experimental **Retire cold opaque meshes** option is available for the pinned Sodium build with hot/soft sections enabled. After the grace interval (15 seconds by default), Sodium can retire one offscreen, already-deferred opaque mesh per game tick. Among eligible sections the mod prefers distant meshes with smaller native build results. Warm sections request a normal rebuild. Minecraft chunk data, visibility graphs and shared GPU arenas remain owned by the renderer. Releasing a suballocation can make space available to Sodium without changing process VRAM.
 
 Enable detailed diagnostics and use `/dynamicchunkie diagnostics export` to save the latest HUD sample under the instance's `tmp/dynamicchunkie/`. With **JFR module events** enabled, a recording can collect `dev.dynamicchunkie.ModuleWork` up to once per second per module. Background entity selection is optional. Its worker receives copied IDs, numeric type limits and distances. Results carry world, settings and camera revisions and are checked on the client thread.
+
+## Nightly builds
+
+GitHub Actions builds all 17 Fabric targets daily at 02:17 UTC. Open **Actions → Nightly builds**, select a run, and download the artifact for your Minecraft version. Extract the mod JAR from the downloaded ZIP. Artifacts are retained for 14 days. Use **Run workflow** to start a build manually.

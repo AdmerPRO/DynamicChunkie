@@ -1,5 +1,10 @@
 # Changelog
 
+## DynamicChunkie v0.2.1
+
+- Environment detection sees through leaves in tree canopies.
+- Render distance changes one chunk at a time. Teleport recovery is opt-in for new configurations.
+
 ## DynamicChunkie v0.2.0
 
 ### Adaptive visuals

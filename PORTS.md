@@ -1,6 +1,6 @@
 # Branches and validation
 
-Version **0.2.0** on every branch. Author: **AdmerPRO**.
+Version **0.2.1** on every branch. Author: **AdmerPRO**.
 License: **GPL-3.0-only**. No Simulation Distance/server simulation changes.
 
 | Branch | Minecraft | Java |
@@ -82,7 +82,7 @@ and an in-world benchmark command. Use their branch README for the measurement p
 ## Minecraft 26.4 port (2026-12-13)
 
 Master targets Minecraft 26.4 with Fabric API 0.169.4+26.4, Sodium
-0.9.4+mc26.4 and Mod Menu 22.0.0-rc.1. Mod version remains 0.2.0.
+0.9.4+mc26.4 and Mod Menu 22.0.0-rc.1. Mod version remains 0.2.1.
 The previous master commit is preserved on branch `26.3`.
 
 Validation: Gradle 9.9.0 / Loom 1.20.2 / JDK 25 build, PMD and all 80 unit

@@ -67,7 +67,7 @@ public final class SodiumCacheGameTest implements FabricClientGameTest {
             context.waitFor(client -> originalSection.getLastMeshResultSize() != meshBytes, 400);
             context.runOnClient(client -> client.levelRenderer.allChanged());
             context.waitFor(client -> manager() != originalManager, 200);
-            testAbruptTargets(context);
+            testGradualTransitions(context);
             context.runOnClient(client -> {
                 client.setScreen(null);
                 DynamicChunkie.LOG.info("Sodium compatibility regression passed: manager/near mesh retained across 2/8/2/4; no empty terrain frames; block updates and full reload work; simulation unchanged");
@@ -75,7 +75,7 @@ public final class SodiumCacheGameTest implements FabricClientGameTest {
         }
         } finally { context.runOnClient(client -> DynamicChunkie.applyConfig(backupSettings)); }
     }
-    private void testAbruptTargets(ClientGameTestContext context) {
+    private void testGradualTransitions(ClientGameTestContext context) {
         var backup = context.computeOnClient(client -> DynamicChunkie.config().copy());
         try {
             context.runOnClient(client -> {
@@ -86,9 +86,10 @@ public final class SodiumCacheGameTest implements FabricClientGameTest {
             context.waitFor(client -> {
                 int distance = client.options.renderDistance().get();
                 if (distance == 16) return false;
-                require(distance == 2, "Decrease used intermediate distance: " + distance);
+                require(distance == 15, "First decrease skipped a chunk: " + distance);
                 return true;
             }, 400);
+            context.waitFor(client -> client.options.renderDistance().get() == 2, 600);
             context.runOnClient(client -> setUniformTarget(16));
             context.waitFor(client -> {
                 int distance = client.options.renderDistance().get();
@@ -96,7 +97,7 @@ public final class SodiumCacheGameTest implements FabricClientGameTest {
                 require(distance >= 2 && distance <= 16, "Increase left configured range: " + distance);
                 return distance == 16;
             }, 400);
-            DynamicChunkie.LOG.info("Transition regression passed: immediate decrease to 2, bounded growth back to 16");
+            DynamicChunkie.LOG.info("Transition regression passed: gradual decrease to 2, bounded growth back to 16");
         } finally {
             context.runOnClient(client -> DynamicChunkie.applyConfig(backup));
         }

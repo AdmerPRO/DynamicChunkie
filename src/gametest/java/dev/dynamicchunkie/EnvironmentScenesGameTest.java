@@ -29,6 +29,12 @@ public final class EnvironmentScenesGameTest implements FabricClientGameTest {
             var summit=measure(context,world,true);
             if (!(tunnel.openness()<chamber.openness() && chamber.openness()<summit.openness()))
                 throw new AssertionError("Expected tunnel < chamber < summit at identical altitude");
+            server.runCommand("fill -3 179 -3 3 185 3 minecraft:oak_leaves[persistent=true]");
+            context.waitFor(c -> c.level.getBlockState(net.minecraft.core.BlockPos.containing(c.player.getEyePosition()))
+                    .is(net.minecraft.tags.BlockTags.LEAVES), 200);
+            var canopy=context.computeOnClient(c -> new EnvironmentAnalyzer().analyze(c,new DynamicChunkieConfig()));
+            if (!canopy.sky() || canopy.horizontal()<.7 || canopy.openness()<=chamber.openness())
+                throw new AssertionError("Open canopy classified as enclosed: " + canopy);
             var settings=RuntimeSettings.capture(new DynamicChunkieConfig());
             int tunnelDistance=EnvironmentAnalyzer.target(tunnel,tunnel.openness(),settings);
             int chamberDistance=EnvironmentAnalyzer.target(chamber,chamber.openness(),settings);

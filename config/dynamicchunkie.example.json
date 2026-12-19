@@ -42,7 +42,7 @@
   "enableFpsAdaptive": true,
   "enableHardwareAdaptive": true,
   "enableMemoryManagement": true,
-  "enableTeleportRecovery": true,
+  "enableTeleportRecovery": false,
   "simpleLoadingScreens": true,
   "loadingInputPassthrough": true,
   "stationaryIntervalMs": 1500,

@@ -106,10 +106,7 @@ value from Y=160–240. Altitude alone cannot increase the score in a tight room
 Disabling sky detection also disables the sky-based cave ceiling.
 
 An exponential moving average, target hysteresis, integer dead zone, a target stability
-window, and a minimum change interval prevent rapid oscillation. Reductions apply directly;
-normal increases are limited to two chunks per second (the default is +2 each second).
-Longer configured transition intervals remain available. A teleport or dimension change
-starts at `max(2, minRenderDistance)` and recovers by one chunk per second. Attacking or
+window, and a minimum change interval prevent rapid oscillation. Normal changes move one chunk per step in either direction. With optional teleport recovery enabled, the distance starts at `max(2, minRenderDistance)` and recovers by one chunk per second. Attacking or
 being hurt exempts the player for `combatGraceMs`; combat during recovery cancels the
 slow ramp. All changes respect configured limits.
 The HUD reports the raw score and accepted target; the latter includes smoothing,

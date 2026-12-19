@@ -43,7 +43,7 @@ public final class DynamicChunkieConfig {
             enableElytraOptimization = true, debugMode = false, preserveRenderCache = true;
     public boolean enablePrediction = true, enableDirectionalVisibility = true, enableAdaptiveAnalysis = true;
     public boolean enableFpsAdaptive = true, enableHardwareAdaptive = true, enableMemoryManagement = true;
-    public boolean enableTeleportRecovery = true, simpleLoadingScreens = true, loadingInputPassthrough = true;
+    public boolean enableTeleportRecovery = false, simpleLoadingScreens = true, loadingInputPassthrough = true;
     public int stationaryIntervalMs = 1500, walkingIntervalMs = 750, elytraIntervalMs = 250;
     public int analysisCacheTtlMs = 3000, analysisCacheEntries = 128, cacheMemoryLimitMb = 256;
     public int targetFps = 60, predictionLookaheadMs = 1000, teleportThresholdBlocks = 48, combatGraceMs = 5000;

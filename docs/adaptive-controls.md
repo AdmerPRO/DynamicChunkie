@@ -43,10 +43,10 @@ Entity-analysis state is pruned to its current bounded candidate set.
 
 ## Distance transitions
 
-Normal growth defaults to +2 chunks per second; reductions apply directly after
-hysteresis. Longer transition intervals may make growth slower. Teleports (48 blocks
-by default, with a velocity allowance) and dimension changes start at RD 2, clamped
-to the configured minimum, then grow +1 per second. Attacks and being hurt bypass
+Normal transitions move one chunk per step in either direction. Steps are spaced by
+half the configured transition interval, at least 500 ms apart. Teleport recovery is
+disabled in new configurations. When enabled, teleports and dimension changes start
+at RD 2, clamped to the configured minimum, then grow one chunk per second. Attacks and being hurt bypass
 this reset for five seconds. Combat during recovery cancels the slow ramp and
 restores the accepted target. A pause never accumulates a burst of pending steps.
 

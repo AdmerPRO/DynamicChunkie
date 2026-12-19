@@ -27,19 +27,17 @@ public final class DistanceTransitions {
         return false;
     }
     public int next(int current,int target,long now,int normalIntervalMs) {
-        if (target<=current) {
-            if (target<current) lastChange=now;
-            combatRestore=false;
-            return target;
-        }
+        if (current == target) return current;
         if (combatRestore) {
-            combatRestore=false;lastChange=now;return target;
+            combatRestore=false;
+            if (target > current) {
+                lastChange=now;
+                return target;
+            }
         }
-        long interval=(recovering?1000L:normalIntervalMs)*1_000_000;
-        if (now-lastChange<interval) return current;
-        // No accumulated burst after a paused/slow frame.
-        int step=recovering?1:Math.min(2,Math.max(1,(int)Math.floor(2*normalIntervalMs/1000.0)));
-        int result=Math.min(target,current+step);
+        long intervalMs = recovering ? 1000 : Math.max(500, normalIntervalMs / 2);
+        if (now - lastChange < intervalMs * 1_000_000L) return current;
+        int result = current + Integer.compare(target, current);
         lastChange=now;
         if (result==target) recovering=false;
         return result;

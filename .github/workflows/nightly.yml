@@ -1,4 +1,3 @@
-
 name: Nightly Builds
 
 on:
@@ -88,7 +87,7 @@ jobs:
       contents: write
 
     concurrency:
-      group: nightly-release-publishing
+      group: nightly-release-publishing-${{ github.ref_name }}
       cancel-in-progress: false
 
     steps:
@@ -140,7 +139,6 @@ jobs:
           version = os.environ["MC_VERSION"]
           sha = os.environ["COMMIT_SHA"]
           repo = os.environ["GITHUB_REPOSITORY"]
-          run_url = os.environ["RUN_URL"]
 
           start = f"<!-- nightly:{version}:start -->"
           end = f"<!-- nightly:{version}:end -->"
@@ -148,7 +146,7 @@ jobs:
           entry = (
               f"### Minecraft {version}\n"
               f"- Commit: [`{sha[:7]}`](https://github.com/{repo}/commit/{sha})\n"
-              f"- [Workflow run]({run_url})"
+              f"- You may encounter bugs in this release! You use this at your own risk."
           )
 
           block = f"{start}\n{entry}\n{end}"
